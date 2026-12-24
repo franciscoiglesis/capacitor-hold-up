@@ -39,7 +39,8 @@ def verify(asset: Path, folder: Path) -> None:
         for key, value in os.environ.items()
         if not key.startswith(("PYTHON", "VIRTUAL_ENV", "CONDA"))
     }
-    env["PATH"] = str(Path(env["SystemRoot"]) / "System32" if os.name == "nt" else folder)
+    # Windows environment lookups are case insensitive until copied into a plain dict.
+    env["PATH"] = str(Path(os.environ["SYSTEMROOT"]) / "System32" if os.name == "nt" else folder)
 
     def run(*args: str, status: int = 0) -> str:
         result = subprocess.run(
