@@ -110,6 +110,13 @@ def test_chart_handles_extreme_scales():
     assert len(columns) == 120 and all(c.load_min == 3.3 for c in columns)
 
 
+async def wait_for_ui(pilot, ready):
+    """A single idle tick can precede a widget's change event reaching the form."""
+    async with asyncio.timeout(3):
+        while not ready():
+            await pilot.pause()
+
+
 def test_tui_keyboard_flow():
     from textual.widgets import Checkbox, Input, Select, Static
 
@@ -123,7 +130,7 @@ def test_tui_keyboard_flow():
             assert app.query_one("#bleed").region.bottom <= 23
             cap = app.query_one("#cap_uf", Input)
             cap.value = "0"
-            await pilot.pause()
+            await wait_for_ui(pilot, lambda: app.query_one("#calculate").disabled)
             assert app.query_one("#error-cap_uf").display
             assert "Outdated" in str(app.query_one("#status", Static).content)
             cap.value = "2 mF"
@@ -139,8 +146,9 @@ def test_tui_keyboard_flow():
             assert "Target sustained" in str(app.query_one("#status", Static).content)
             await pilot.resize_terminal(110, 36)
             app.query_one("#phase", Select).value = Phase.CONFIGURED
-            await pilot.pause()
-            assert app.query_one("#offset_ms").is_on_screen
+            offset = app.query_one("#offset_ms", Input)
+            await wait_for_ui(pilot, lambda: offset.is_on_screen)
+            assert offset.is_on_screen
             await pilot.press("f1", "escape", "ctrl+r")
             assert "70 ms" in str(app.query_one("#value", Static).content)
 
@@ -227,7 +235,9 @@ def test_cached_plot_and_live_current(monkeypatch):
             sample.reset_mock()
             await pilot.press("f5")
             app.query_one("#cap_uf", Input).value = "2000"
-            await pilot.pause()
+            await wait_for_ui(
+                pilot, lambda: "Outdated" in str(app.query_one("#status", Static).content)
+            )
             assert sample.call_count == 0
             await pilot.press("f5")
             assert sample.call_count == 1
@@ -235,12 +245,13 @@ def test_cached_plot_and_live_current(monkeypatch):
             assert sample.call_count == 1
             app.query_one("#pulsed", Checkbox).value = True
             app.query_one("#bleed", Checkbox).value = True
-            await pilot.pause()
+            await wait_for_ui(pilot, lambda: app.query_one("#bleeder_ohm").is_on_screen)
             assert any("21 mA" in str(s.content) for s in app.query(Static))
             summary = app.query_one("#pulse-summary", Static)
             assert "10%" in str(summary.content) and "21 mA" in str(summary.content)
+            previous = summary.content
             app.query_one("#width_ms", Input).value = "25"
-            await pilot.pause()
+            await wait_for_ui(pilot, lambda: summary.content != previous)
             assert "50%" in str(summary.content) and "65 mA" in str(summary.content)
             assert sample.call_count == 1
 
