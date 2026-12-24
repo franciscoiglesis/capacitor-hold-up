@@ -39,4 +39,8 @@ build/
 dist/
 *.whl
 /capacitor_hold_up-*.tar.gz
+/capacitor-hold-up-*-linux-*
+/capacitor-hold-up-*-windows-*.exe
+/capacitor-hold-up-*-macos-*.zip
+/Capacitor Hold-Up Calculator.app/
 /SHA256SUMS

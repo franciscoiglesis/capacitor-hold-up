@@ -1,10 +1,12 @@
 # Architecture
 
-The calculator is a local Python application. One installed entry point serves interactive and scripted use. Calculations share the same domain model and solver. There is no persistent application state, network service or telemetry.
+The calculator is a local Python application. The portable downloads and the installed command share one domain model, solver and terminal interface. There is no persistent application state, network service or telemetry.
 
 ```mermaid
 flowchart TD
-    Entry[Console entry point] --> CLI[CLI command]
+    Python[Python installation] --> Entry[Console entry point]
+    Portable[Portable launcher] --> Entry
+    Entry --> CLI[CLI command]
     Entry --> TUI[Textual app]
     CLI --> Units[Input conversion and presentation]
     TUI --> Units
@@ -34,6 +36,14 @@ flowchart TD
 - `tui/app.py` owns form state, focus, validation and actions. `styles.tcss` controls the responsive layout. `tui/chart.py` renders the voltage grid, curves, endpoint and optional crosshair. `tui/inspect.py` manages the read-only inspector and its time and voltage dialogs.
 
 The installed command and its JSON report are the public interfaces. Python modules are internal implementation details.
+
+## Portable distribution
+
+The standalone build tools live in `tools/portable`. They adapt the [NTC LUT Generator packaging approach](https://github.com/franciscoiglesis/ntc-lut-generator/tree/v1.1.0/tools/portable) and build independently from this repository. PyInstaller collects the installed package, its distribution metadata, Textual widgets, the stylesheet and license notices. Build dependencies stay separate from the Python application's dependencies.
+
+The portable entry point handles `--licenses`, `--self-test` and desktop launch. Windows uses the console subsystem. Linux tries a terminal emulator only for a graphical launch without arguments when both standard input and output refer to `/dev/null`. A guard prevents recursive relaunch. On macOS a Swift launcher opens the bundled command in Terminal. Scripts can invoke that command directly.
+
+Ordinary calculations delegate to the same `cli.main` used by pipx. The self-test drives Textual in memory with the built-in circuit and checks both the inspector and sizing result. See the [download guide](downloads.md) for platform requirements.
 
 ## Runtime behavior
 

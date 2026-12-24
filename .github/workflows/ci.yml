@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload_packages:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,8 +34,8 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: python -m pip install ".[dev]" pipx
-      - run: python -m ruff check src tests
-      - run: python -m ruff format --check src tests
+      - run: python -m ruff check src tests tools/portable
+      - run: python -m ruff format --check src tests tools/portable
       - run: python -m pytest -q
       - run: python -m build
       - run: python -m twine check --strict dist/*
@@ -55,3 +60,11 @@ jobs:
           output = subprocess.check_output([app, "estimate", "--start-v", "3.3", "--cutoff-v",
                                             "2.6", "--base-ma", "10", "--cap-uf", "1000", "--json"])
           assert abs(json.loads(output)["time_s"] - 0.07) < 1e-12
+      - name: Keep one verified wheel and source distribution
+        if: inputs.upload_packages && matrix.os == 'ubuntu-latest' && matrix.python == '3.14'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-python
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 5
