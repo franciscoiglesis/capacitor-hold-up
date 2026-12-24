@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "capacitor-hold-up"
+version = "1.0.0"
+description = "Estimate capacitor hold-up time and size capacitors for constant or pulsed loads."
+authors = [{name = "Francisco Iglesis"}]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["textual>=8.2,<9"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Repository = "https://github.com/franciscoiglesis/capacitor-hold-up"
+Issues = "https://github.com/franciscoiglesis/capacitor-hold-up/issues"
+Releases = "https://github.com/franciscoiglesis/capacitor-hold-up/releases"
+
+[project.scripts]
+capacitor-hold-up = "capacitor_hold_up.cli:main"
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8", "ruff==0.17.8", "twine>=6"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/CHANGELOG.md", "/README.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]

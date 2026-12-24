@@ -1,0 +1,143 @@
+$ink: #0e1822;
+$panel-bg: #142331;
+$muted: #a0b7cb;
+$mint: #51e5ce;
+$gold: #ffc875;
+$danger: #ff8591;
+
+Screen {
+    background: $ink;
+    color: #e4edf5;
+}
+#banner {
+    height: 1;
+    background: #1c3544;
+    padding: 0 2;
+}
+#title { width: 1fr; text-style: bold; }
+#version { color: $mint; }
+#toolbar { height: 3; padding: 0 1; }
+Button {
+    background: #223848;
+    color: $muted;
+    min-width: 10;
+    width: 1fr;
+    border: none;
+    height: 3;
+}
+Button.active { color: $mint; background: #1b4044; text-style: bold; }
+Button:focus { text-style: bold underline; color: white; }
+#calculate { dock: right; background: $mint; color: $ink; width: 34%; }
+#calculate:disabled { background: #334b59; color: $muted; }
+#workspace { height: 1fr; }
+#form, #results {
+    background: $panel-bg;
+    height: 1fr;
+    padding: 0 1;
+    margin: 1 1 1 0;
+    scrollbar-size-vertical: 1;
+    scrollbar-color: #476679;
+    scrollbar-background: $panel-bg;
+}
+#form { width: 43%; min-width: 36; max-width: 56; margin: 1; }
+#results { width: 1fr; }
+.section {
+    color: $muted;
+    text-style: bold;
+    height: 1;
+    margin: 1 0;
+}
+Parameter, #pulse-options { height: auto; }
+Parameter Horizontal { height: 2; }
+Parameter Label { width: 45%; }
+Parameter Label:first-child { min-width: 15; }
+Parameter Input { width: 1fr; background: #243c4e; padding: 0 1; }
+Parameter Input:focus { background: #245657; color: white; text-style: bold; }
+Parameter .unit { width: 4; padding-left: 1; color: $muted; }
+.error { display: none; color: $danger; margin-bottom: 1; }
+Parameter Input.invalid { background: #562b3a; }
+Checkbox { height: 1; margin-bottom: 1; background: $panel-bg; }
+Checkbox.-on { color: $mint; }
+Select { margin-bottom: 1; }
+SelectCurrent { background: #243c4e; }
+Select:focus SelectCurrent { background: #245657; }
+#value {
+    height: 3;
+    color: $mint;
+    background: #19373f;
+    text-style: bold;
+    content-align: center middle;
+}
+#status { color: $gold; text-align: center; margin-bottom: 1; }
+#readings { text-align: center; }
+#results.outdated #value, #results.outdated Chart,
+#results.outdated #readings, #results.outdated #note { opacity: 45%; }
+#results.outdated #status { color: $danger; }
+Chart { height: 1fr; min-height: 6; }
+#legend { height: 1; text-align: center; margin: 1 0; }
+#note { color: $muted; text-align: center; }
+Footer { background: #1c3544; }
+Help { align: center middle; background: $ink 85%; }
+Help VerticalScroll {
+    width: 68;
+    max-width: 96%;
+    height: auto;
+    max-height: 95%;
+    padding: 0 2 1 2;
+    background: $panel-bg;
+    border: round $mint;
+}
+Help Button { margin-top: 1; width: 100%; }
+.compact #form, .compact #results { margin-top: 0; margin-bottom: 0; }
+.compact .section { margin: 0 0 1 0; }
+.compact #value { height: 1; }
+.compact #legend { margin: 0; }
+.compact #readings { margin-bottom: 1; }
+.narrow #workspace { layout: vertical; }
+.narrow #form, .narrow #results {
+    width: 1fr;
+    min-width: 0;
+    max-width: 100%;
+    height: 1fr;
+    margin: 0 1;
+}
+Checkbox > .toggle--button { background: #3e566a; color: #3e566a; }
+Checkbox.-on > .toggle--button { color: $ink; background: $mint; }
+.compact #form.expanded Parameter Horizontal { height: 1; }
+.compact #form.expanded Checkbox { margin: 1 0 0 0; }
+.compact #form.expanded Select { margin: 0; }
+#pulse-summary { margin-bottom: 1; color: $gold; }
+.compact #pulse-summary { margin-bottom: 0; }
+
+Inspector { background: $ink; }
+#inspect-heading {
+    height: 1;
+    padding: 0 2;
+    background: #1c3544;
+}
+#inspect-title { width: 1fr; text-style: bold; }
+#event { width: auto; color: $gold; }
+#plot { margin: 1 1 0 1; padding: 1; background: $panel-bg; }
+#inspect-legend { height: auto; text-align: center; margin-top: 1; }
+#cursor-values {
+    height: 4;
+    padding: 1 0;
+    margin: 1 1 0 1;
+    background: #19373f;
+    text-align: center;
+}
+#edge { height: 1; color: $muted; text-align: center; }
+Lookup { align: center middle; background: $ink 80%; }
+#lookup {
+    width: 54;
+    max-width: 96%;
+    height: auto;
+    padding: 0 2 1 2;
+    border: round $mint;
+    background: $panel-bg;
+}
+#lookup Input { margin-bottom: 1; }
+#lookup Checkbox { margin-bottom: 0; }
+#lookup Horizontal { height: 3; }
+#lookup-error { color: $danger; height: 2; }
+#find { color: $ink; background: $mint; }

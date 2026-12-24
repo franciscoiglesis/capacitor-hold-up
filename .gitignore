@@ -1,0 +1,42 @@
+# Local instructions, private references and credentials
+/AGENTS.md
+/.local-reference/
+.agents/
+.aws/
+.codex/
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Python environments and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage*
+htmlcov/
+
+# Local builds and release downloads
+*.egg-info/
+build/
+dist/
+*.whl
+/capacitor_hold_up-*.tar.gz
+/SHA256SUMS
