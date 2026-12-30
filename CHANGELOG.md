@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — Unreleased
+
+Add licensing details and a disclaimer to the README.
+
 ## [1.1.0](https://github.com/franciscoiglesis/capacitor-hold-up/releases/tag/v1.1.0) — 2026-12-24
 
 Download one portable app for your system. Python is included. The calculations, keyboard shortcuts, CLI commands and JSON reports are unchanged.

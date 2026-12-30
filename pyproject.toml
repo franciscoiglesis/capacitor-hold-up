@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "capacitor-hold-up"
-version = "1.1.0"
+version = "1.1.1"
 description = "Estimate capacitor hold-up time and size capacitors for constant or pulsed loads."
 authors = [{name = "Francisco Iglesis"}]
 license = "Apache-2.0"
